@@ -430,6 +430,21 @@ dialog[open] { animation: dialog-in 230ms cubic-bezier(.2,.8,.2,1) both; }
 .floating-cart strong, .basket span { background: var(--feature-accent); color: var(--feature); }
 .filters[aria-label]::before { background: var(--feature-accent); }
 .filters[aria-label] button[aria-pressed=true] { color: var(--feature); }
+
+/* Сохраняем исходные пропорции фотографий каталога. */
+.product-photo img { object-fit: contain; }
+.product-photo:hover img { transform: none; }
+.detail-layout > img {
+  height: auto;
+  align-self: center;
+  aspect-ratio: 1;
+  max-height: min(460px, 72dvh);
+  object-fit: contain;
+}
+@media (max-width: 680px) {
+  .detail-layout > img { aspect-ratio: 4 / 3; max-height: min(290px, 45dvh); }
+}
+
 </style>
 </head>
 <body>
