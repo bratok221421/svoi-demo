@@ -467,28 +467,49 @@ dialog[open] { animation: dialog-in 230ms cubic-bezier(.2,.8,.2,1) both; }
   .feature > img { max-height: min(245px, 52dvh); }
 }
 
-/* Keep the menu action above the pizza on narrow screens. */
+
+/* Full-bleed pizza with a contrast gradient behind the headline. */
 .feature {
-  min-height: 0;
-  background: radial-gradient(ellipse at 82% 55%, #733b29, #401d17 67%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(292px, 42vw, 486px);
+  background: #401d17;
 }
-.feature-copy { padding: clamp(24px, 5vw, 64px); }
-.feature h1 { font-size: clamp(38px, 6vw, 84px); line-height: 1.02; }
-.feature p { max-width: 32ch; line-height: 1.5; }
+.feature::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #401d17 7%, #401d17ed 29%, #401d1780 59%, transparent 100%);
+}
+.feature-copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(18px, 4vw, 60px);
+}
+.feature h1 { font-size: clamp(30px, 10.4vw, 86px); line-height: .96; }
+.feature p { max-width: 29ch; line-height: 1.5; text-wrap: pretty; }
 .feature > img {
-  width: min(100%, 410px);
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 76%;
+  height: 100%;
   max-height: none;
-  padding: clamp(18px, 3vw, 36px);
-  justify-self: center;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
 }
 @media (max-width: 540px) {
-  .feature {
-    grid-template-columns: minmax(0, 1fr);
-    background: radial-gradient(ellipse at 65% 93%, #733b29, #401d17 73%);
-  }
-  .feature-copy { padding: 22px 18px 0; }
-  .feature h1 { font-size: clamp(30px, 9.5vw, 49px); }
-  .feature > img { width: min(55%, 210px); margin: 10px 0 16px; padding: 0; }
+  .feature > img { width: 82%; }
+  .feature p { max-width: min(29ch, 80%); }
 }
 </style>
 </head>
