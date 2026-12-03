@@ -63,7 +63,7 @@ h1, h2 { font-family: var(--display); letter-spacing: -.035em; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 18px; }
 .product { display: flex; flex-direction: column; min-width: 0; }
 .product-photo { position: relative; background: var(--photo); border-radius: 12px; overflow: hidden; aspect-ratio: 1; margin-bottom: 12px; }
-.product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .spicy { position: absolute; top: 9px; left: 9px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--surface); background: var(--pepper); }
 .product h3 { font-size: clamp(16px, 2vw, 21px); }
 .product p { margin: 6px 0 10px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
@@ -179,7 +179,7 @@ input::placeholder { color: var(--muted); }
 .feature p { margin: 0; }
 .feature .button { display: inline-flex; gap: 17px; align-items: center; text-decoration: none; color: var(--feature); background: var(--feature-accent); }
 .feature .button:focus-visible { outline-color: var(--feature-accent); }
-.feature > img { display: block; width: 100%; height: 100%; min-height: 0; max-height: 360px; object-fit: cover; object-position: center; }
+.feature > img { display: block; width: 100%; height: 100%; min-height: 0; max-height: 360px; object-fit: contain; object-position: center; }
 .menu-head h2, .locations > h2 { font-size: clamp(42px, 6vw, 69px); }
 .product-photo { border-radius: 15px; }
 .locations { padding-block: 35px 52px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
@@ -279,7 +279,7 @@ input::placeholder { color: var(--muted); }
 .product .add:hover { background: var(--accent-hover); color: var(--surface); }
 .product-dialog { width: min(790px, 100% - 24px); }
 .detail-layout { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); min-height: 390px; }
-.detail-layout > img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: cover; background: var(--detail-bg); }
+.detail-layout > img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: contain; background: var(--detail-bg); }
 .detail-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 65px 27px 24px; gap: 16px; }
 .detail-copy h2 { font-size: clamp(32px, 5vw, 48px); }
 .detail-copy p { margin: 6px 0 0; color: var(--muted); }
@@ -445,6 +445,21 @@ dialog[open] { animation: dialog-in 230ms cubic-bezier(.2,.8,.2,1) both; }
   .detail-layout > img { aspect-ratio: 4 / 3; max-height: min(290px, 45dvh); }
 }
 
+
+/* Панорамный блок тоже показывает весь исходный снимок. */
+.feature { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; }
+.feature::after { display: none; }
+.feature-copy { max-width: none; }
+.feature > img {
+  position: relative; inset: auto; z-index: auto;
+  width: 100%; height: auto; max-height: min(390px, 60dvh);
+  padding: clamp(8px, 2.5vw, 32px); object-fit: contain; object-position: center;
+}
+@media (max-width: 680px) {
+  .feature { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  .feature h1 { font-size: clamp(26px, 8.5vw, 55px); }
+  .feature > img { max-height: min(245px, 52dvh); }
+}
 </style>
 </head>
 <body>
