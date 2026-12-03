@@ -435,9 +435,9 @@ dialog[open] { animation: dialog-in 230ms cubic-bezier(.2,.8,.2,1) both; }
 .product-photo img { object-fit: contain; }
 .product-photo:hover img { transform: none; }
 .detail-layout > img {
-  width: min(60%, 220px, var(--detail-photo-cap, 220px));
+  width: min(100%, var(--detail-photo-width, 220px));
   height: auto;
-  max-height: 250px;
+  max-height: none;
   aspect-ratio: auto;
   object-fit: contain;
   align-self: center;
@@ -447,8 +447,6 @@ dialog[open] { animation: dialog-in 230ms cubic-bezier(.2,.8,.2,1) both; }
 }
 @media (max-width: 680px) {
   .detail-layout > img {
-    width: min(35%, 130px, var(--detail-photo-cap, 130px));
-    max-height: 150px;
     margin: 14px 0 0;
   }
 }
@@ -925,7 +923,7 @@ async function start() {
       const thumbnail = opener.closest('.product').querySelector('.product-photo img');
       const ratio = thumbnail.naturalWidth / thumbnail.naturalHeight || .83;
       const photoWidth = Math.min(thumbnail.clientWidth, thumbnail.clientHeight * ratio);
-      detailImage.style.setProperty('--detail-photo-cap', Math.floor(photoWidth) + 'px');
+      detailImage.style.setProperty('--detail-photo-width', photoWidth + 'px');
       openProduct(byId.get(Number(opener.dataset.detail)));
       return;
     }
